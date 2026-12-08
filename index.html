@@ -31,6 +31,13 @@
   .result .subtitle { font-size: 1.25rem; color: #333; }
   .result .desc { font-size: 2.6rem; font-weight: 900; margin: 24px auto; padding: 0 16px; color: #000; letter-spacing: 1px; }
   .counter { color: #777; font-size: .9rem; margin-bottom: 10px; }
+  @media (max-width: 480px) {
+    .card { padding: 28px 18px; }
+    body { padding: 10px; }
+    h1 { font-size: 1.6rem; }
+    .result .desc { font-size: 2.1rem; }
+    .result img.fork-img { max-width: 240px; }
+  }
   .option .letter { display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--green); color: #fff; border-radius: 50%; width: 26px; height: 26px; font-weight: 700; margin-right: 10px; font-size: .9rem; }
   .histo { display: flex; align-items: flex-end; justify-content: center; gap: 14px; height: 90px; margin-top: 20px; padding-top: 10px; border-top: 1px dashed #cfe8cf; }
   .histo .bar-wrap { display: flex; flex-direction: column; align-items: center; width: 40px; }
@@ -80,7 +87,7 @@
 const questions = [
   { q: "Come affronti la mattina appena ti svegli?", o: ["Con un sorriso, pronto a carburare", "Con tre caffè e silenzio", "Rimango a letto altri 10 minuti", "Non esiste mattina per me"] },
   { q: "Al ricevimento con gli amici, tu sei...", o: ["L'anima della festa", "Quello che chiacchiera con tutti", "Quello che aiuta in cucina", "Quello sul divano col telefono"] },
-  { q: "Come reagisci a un cambiamento improvviso?", o: ["Lo abbraccio subito", "Mi adapto con calma", "Prima mi lamento, poi mi va bene", "NO. Assolutamente no."] },
+  { q: "Come reagisci a un cambiamento improvviso?", o: ["Lo abbraccio subito", "Mi adatto con calma", "Prima mi lamento, poi mi va bene", "NO. Assolutamente no."] },
   { q: "Che tipo di amico sei?", o: ["Il consigliere", "Il comico", "Il leale", "Quello che sparisce e riappare"] },
   { q: "Scegli un modo di rilassarti:", o: ["Sport all'aperto", "Serie TV sul divano", "Lunghe chiacchierate", "Cucinare qualcosa di buono"] },
   { q: "In un gruppo di lavoro, tu...", o: ["Comando le operazioni", "Do idee creative", "Tengo tutti uniti", "Faccio la mia parte e basta"] },
