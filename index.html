@@ -23,10 +23,10 @@
   .option:hover { background: #bde6bd; border-color: var(--green); }
   .result { display: none; }
   .result.active { display: block; }
-  .result img { max-width: 240px; width: 100%; border-radius: 20px; margin: 16px 0; }
+  .result img.fork-img { max-width: 240px; width: 100%; border-radius: 20px; margin: 16px 0; image-rendering: pixelated; }
   .result .verdict { font-size: 2.4rem; font-weight: 800; color: var(--green); text-transform: uppercase; letter-spacing: 2px; }
   .result .desc { font-size: 1.5rem; margin-top: 10px; color: #333; }
-  .fork { font-size: 6rem; margin: 20px 0; }
+  .counter { color: #777; font-size: .9rem; margin-bottom: 10px; }
 </style>
 </head>
 <body>
@@ -40,6 +40,7 @@
 
   <div id="quiz" class="question">
     <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="counter" id="counter"></div>
     <h2 id="questionText"></h2>
     <div id="options"></div>
   </div>
@@ -47,7 +48,7 @@
   <div id="result" class="result">
     <p class="subtitle">Il test è finito! La verdura che sei è...</p>
     <div class="verdict">TRICERATOPO 🦕</div>
-    <div class="fork">🍴</div>
+    <div id="forkBox"></div>
     <p class="desc">Sei gay</p>
     <button class="start" onclick="location.reload()">Rifai il test</button>
   </div>
@@ -87,6 +88,21 @@ function showQuestion() {
     opts.appendChild(b);
   });
   document.getElementById('progressBar').style.width = (current / questions.length * 100) + '%';
+  document.getElementById('counter').textContent = (current + 1) + '/' + questions.length;
+}
+
+const cursedForks = [
+  'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 24 30"><rect width="24" height="30" fill="#1a0033"/><g fill="#c0c0c0"><rect x="3" y="2" width="2" height="9"/><rect x="7" y="1" width="2" height="10"/><rect x="11" y="1" width="2" height="10"/><rect x="15" y="1" width="2" height="10"/><rect x="3" y="11" width="14" height="2"/><rect x="8" y="13" width="4" height="15"/></g><circle cx="6" cy="5" r="1.2" fill="red"/><circle cx="13" cy="5" r="1.2" fill="red"/></svg>'),
+  'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 24 30"><rect width="24" height="30" fill="#000"/><g fill="#8b0000"><rect x="3" y="2" width="2" height="9"/><rect x="7" y="1" width="2" height="10"/><rect x="11" y="1" width="2" height="10"/><rect x="15" y="1" width="2" height="10"/><rect x="3" y="11" width="14" height="2"/><rect x="8" y="13" width="4" height="15"/></g><text x="12" y="8" font-size="5" fill="#fff" text-anchor="middle">👁</text><text x="12" y="27" font-size="4" fill="#ff4500" text-anchor="middle">AIUTO</text></svg>'),
+  'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 24 30"><rect width="24" height="30" fill="#0d1b0d"/><g fill="#9acd32"><rect x="3" y="2" width="2" height="9"/><rect x="7" y="1" width="2" height="10"/><rect x="11" y="1" width="2" height="10"/><rect x="15" y="1" width="2" height="10"/><rect x="3" y="11" width="14" height="2"/><rect x="8" y="13" width="4" height="15"/></g><circle cx="5" cy="5" r="1.5" fill="#ff0"/><circle cx="14" cy="5" r="1.5" fill="#ff0"/></svg>')
+];
+
+function showFork() {
+  const img = document.createElement('img');
+  img.className = 'fork-img';
+  img.alt = 'forchetta cursed';
+  img.src = cursedForks[Math.floor(Math.random() * cursedForks.length)];
+  document.getElementById('forkBox').appendChild(img);
 }
 
 function nextQuestion() {
@@ -94,6 +110,7 @@ function nextQuestion() {
   if (current >= questions.length) {
     document.getElementById('quiz').classList.remove('active');
     document.getElementById('result').classList.add('active');
+    showFork();
   } else {
     showQuestion();
   }
