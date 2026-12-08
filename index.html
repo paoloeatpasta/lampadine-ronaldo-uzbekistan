@@ -36,6 +36,11 @@
   .histo .bar { width: 100%; background: var(--green); border-radius: 4px 4px 0 0; height: 4px; min-height: 4px; transition: height .3s; }
   .histo .bar-label { font-size: .8rem; font-weight: 700; color: #557; margin-top: 4px; }
   .histo .bar-count { font-size: .8rem; color: #557; margin-bottom: 2px; }
+  .loading { display: none; }
+  .loading.active { display: block; }
+  .loading .spinner { font-size: 3rem; animation: spin 1s linear infinite; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading .load-text { color: #333; font-size: 1.1rem; margin: 12px 0 20px; }
 </style>
 </head>
 <body>
@@ -53,6 +58,12 @@
     <h2 id="questionText"></h2>
     <div id="options"></div>
     <div class="histo" id="histo"></div>
+  </div>
+
+  <div id="loading" class="loading">
+    <div class="spinner">🥗</div>
+    <p class="load-text" id="loadText">Analisi delle tue risposte...</p>
+    <div class="progress"><div class="progress-bar" id="loadingBar" style="transition: width 5s linear;"></div></div>
   </div>
 
   <div id="result" class="result">
@@ -155,11 +166,33 @@ function nextQuestion() {
   current++;
   if (current >= questions.length) {
     document.getElementById('quiz').classList.remove('active');
-    document.getElementById('result').classList.add('active');
-    showFork();
+    showLoading();
   } else {
     showQuestion();
   }
+}
+
+function showLoading() {
+  const loading = document.getElementById('loading');
+  loading.classList.add('active');
+  requestAnimationFrame(() => {
+    document.getElementById('loadingBar').style.width = '100%';
+  });
+  const messages = [
+    'Analisi delle tue risposte...',
+    'Incrocio con il database delle verdure...',
+    'Consultazione degli esperti di botanica...',
+    'Confronto con 10.000 profili vegetali...',
+    'Elaborazione finale in corso...'
+  ];
+  messages.forEach((m, i) => setTimeout(() => {
+    document.getElementById('loadText').textContent = m;
+  }, i * 1000));
+  setTimeout(() => {
+    loading.classList.remove('active');
+    document.getElementById('result').classList.add('active');
+    showFork();
+  }, 5000);
 }
 </script>
 </body>
