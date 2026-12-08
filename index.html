@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Che Verdura Sei? 🥕</title>
+<style>
+  :root { --green: #3a7d44; --light: #f0f7f0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background: linear-gradient(160deg, #d8f3dc, #95d5b2); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .card { background: #fff; border-radius: 24px; box-shadow: 0 12px 40px rgba(0,0,0,.15); max-width: 560px; width: 100%; padding: 40px 32px; text-align: center; }
+  h1 { color: var(--green); font-size: 2rem; margin-bottom: 12px; }
+  .subtitle { color: #557; margin-bottom: 24px; }
+  .emoji-big { font-size: 4rem; margin: 16px 0; }
+  button.start { background: var(--green); color: #fff; border: none; border-radius: 999px; padding: 16px 40px; font-size: 1.2rem; cursor: pointer; transition: transform .15s; }
+  button.start:hover { transform: scale(1.05); }
+  .question { display: none; }
+  .question.active { display: block; }
+  .progress { height: 8px; background: #e0e0e0; border-radius: 4px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar { height: 100%; background: var(--green); width: 0; transition: width .3s; }
+  .question h2 { color: #333; font-size: 1.3rem; margin-bottom: 24px; }
+  .option { display: block; width: 100%; background: var(--light); border: 2px solid #cfe8cf; border-radius: 14px; padding: 14px; margin-bottom: 12px; font-size: 1rem; cursor: pointer; color: #333; transition: all .15s; }
+  .option:hover { background: #bde6bd; border-color: var(--green); }
+  .result { display: none; }
+  .result.active { display: block; }
+  .result img { max-width: 240px; width: 100%; border-radius: 20px; margin: 16px 0; }
+  .result .verdict { font-size: 2.4rem; font-weight: 800; color: var(--green); text-transform: uppercase; letter-spacing: 2px; }
+  .result .desc { font-size: 1.5rem; margin-top: 10px; color: #333; }
+  .fork { font-size: 6rem; margin: 20px 0; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="intro">
+    <div class="emoji-big">🥕🥦🍅</div>
+    <h1>Che Verdura Sei?</h1>
+    <p class="subtitle">Scopri quale verdura si nasconde dentro di te con 10 semplici domande sul tuo carattere!</p>
+    <button class="start" onclick="startTest()">Inizia il test</button>
+  </div>
+
+  <div id="quiz" class="question">
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <h2 id="questionText"></h2>
+    <div id="options"></div>
+  </div>
+
+  <div id="result" class="result">
+    <p class="subtitle">Il test è finito! La verdura che sei è...</p>
+    <div class="verdict">TRICERATOPO 🦕</div>
+    <div class="fork">🍴</div>
+    <p class="desc">Sei gay</p>
+    <button class="start" onclick="location.reload()">Rifai il test</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  { q: "Come affronti la mattina appena ti svegli?", o: ["Con un sorriso, pronto a carburare", "Con tre caffè e silenzio", "Rimango a letto altri 10 minuti", "Non esiste mattina per me"] },
+  { q: "Al ricevimento con gli amici, tu sei...", o: ["L'anima della festa", "Quello che chiacchiera con tutti", "Quello che aiuta in cucina", "Quello sul divano col telefono"] },
+  { q: "Come reagisci a un cambiamento improvviso?", o: ["Lo abbraccio subito", "Mi adapto con calma", "Prima mi lamento, poi mi va bene", "NO. Assolutamente no."] },
+  { q: "Che tipo di amico sei?", o: ["Il consigliere", "Il comico", "Il leale", "Quello che sparisce e riappare"] },
+  { q: "Scegli un modo di rilassarti:", o: ["Sport all'aperto", "Serie TV sul divano", "Lunghe chiacchierate", "Cucinare qualcosa di buono"] },
+  { q: "In un gruppo di lavoro, tu...", o: ["Comando le operazioni", "Do idee creative", "Tengo tutti uniti", "Faccio la mia parte e basta"] },
+  { q: "Il tuo superpotere ideale?", o: ["Leggere nel pensiero", "Volare", "Non dormire mai", "Mangiare senza ingrassare"] },
+  { q: "Come gestisci lo stress?", o: ["Attività fisica", "Piango e poi passa", "Ne parlo con qualcuno", "Lo ignoro finché esplode"] },
+  { q: "Scegli un condimento:", o: ["Olio EVO semplice", "Maionese abbondante", "Piccante estremo", "Ketchup su tutto"] },
+  { q: "Cosa NON può mancare nella tua vita?", o: ["La famiglia", "Gli amici", "Il cibo", "Il mio telefono"] }
+];
+
+let current = 0;
+
+function startTest() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').classList.add('active');
+  showQuestion();
+}
+
+function showQuestion() {
+  document.getElementById('questionText').textContent = questions[current].q;
+  const opts = document.getElementById('options');
+  opts.innerHTML = '';
+  questions[current].o.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'option';
+    b.textContent = opt;
+    b.onclick = nextQuestion;
+    opts.appendChild(b);
+  });
+  document.getElementById('progressBar').style.width = (current / questions.length * 100) + '%';
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) {
+    document.getElementById('quiz').classList.remove('active');
+    document.getElementById('result').classList.add('active');
+  } else {
+    showQuestion();
+  }
+}
+</script>
+</body>
+</html>
