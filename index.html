@@ -30,6 +30,12 @@
   .result .verdict { font-size: 2.4rem; font-weight: 800; color: var(--green); text-transform: uppercase; letter-spacing: 2px; }
   .result .desc { font-size: 2.6rem; font-weight: 900; margin-top: 14px; color: #e0115f; text-shadow: 2px 2px 0 #000; letter-spacing: 1px; }
   .counter { color: #777; font-size: .9rem; margin-bottom: 10px; }
+  .option .letter { display: inline-block; background: var(--green); color: #fff; border-radius: 50%; width: 26px; height: 26px; line-height: 26px; font-weight: 700; margin-right: 10px; font-size: .9rem; }
+  .histo { display: flex; align-items: flex-end; justify-content: center; gap: 14px; height: 90px; margin-top: 20px; padding-top: 10px; border-top: 1px dashed #cfe8cf; }
+  .histo .bar-wrap { display: flex; flex-direction: column; align-items: center; width: 40px; }
+  .histo .bar { width: 100%; background: var(--green); border-radius: 4px 4px 0 0; height: 4px; min-height: 4px; transition: height .3s; }
+  .histo .bar-label { font-size: .8rem; font-weight: 700; color: #557; margin-top: 4px; }
+  .histo .bar-count { font-size: .8rem; color: #557; margin-bottom: 2px; }
 </style>
 </head>
 <body>
@@ -46,6 +52,7 @@
     <div class="counter" id="counter"></div>
     <h2 id="questionText"></h2>
     <div id="options"></div>
+    <div class="histo" id="histo"></div>
   </div>
 
   <div id="result" class="result">
@@ -72,22 +79,60 @@ const questions = [
 ];
 
 let current = 0;
+const letters = ['A', 'B', 'C', 'D'];
+const counts = [0, 0, 0, 0];
 
 function startTest() {
   document.getElementById('intro').style.display = 'none';
   document.getElementById('quiz').classList.add('active');
+  buildHisto();
   showQuestion();
+}
+
+function buildHisto() {
+  const histo = document.getElementById('histo');
+  histo.innerHTML = '';
+  letters.forEach((letter, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'bar-wrap';
+    const count = document.createElement('div');
+    count.className = 'bar-count';
+    count.id = 'bar-count-' + i;
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.id = 'bar-' + i;
+    const label = document.createElement('div');
+    label.className = 'bar-label';
+    label.textContent = letter;
+    wrap.appendChild(count);
+    wrap.appendChild(bar);
+    wrap.appendChild(label);
+    histo.appendChild(wrap);
+  });
+  updateHisto();
+}
+
+function updateHisto() {
+  const max = Math.max(1, ...counts);
+  counts.forEach((c, i) => {
+    document.getElementById('bar-' + i).style.height = (4 + c / max * 56) + 'px';
+    document.getElementById('bar-count-' + i).textContent = c;
+  });
 }
 
 function showQuestion() {
   document.getElementById('questionText').textContent = questions[current].q;
   const opts = document.getElementById('options');
   opts.innerHTML = '';
-  questions[current].o.forEach(opt => {
+  questions[current].o.forEach((opt, i) => {
     const b = document.createElement('button');
     b.className = 'option';
-    b.textContent = opt;
-    b.onclick = nextQuestion;
+    const span = document.createElement('span');
+    span.className = 'letter';
+    span.textContent = letters[i];
+    b.appendChild(span);
+    b.appendChild(document.createTextNode(opt));
+    b.onclick = () => { counts[i]++; updateHisto(); setTimeout(nextQuestion, 250); };
     opts.appendChild(b);
   });
   document.getElementById('progressBar').style.width = (current / questions.length * 100) + '%';
